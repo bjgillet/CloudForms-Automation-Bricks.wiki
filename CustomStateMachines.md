@@ -142,6 +142,67 @@ $evm.log(:info," ===> Current VM provisioning StateMachine : #{$evm.current_name
 ```
 
 ## Implementation details
+
+### Default logic
+As a request event is sent, one initial entry point used to select the appropriate StateMachine (for infrastructure) is under the class `/Infrastructure/VM/Lifecycle` for Infrastructure VMs or `/Cloud/VM/Lifecycle` for Cloud VMs.
+
+The principle being the same for Infrastructure and Cloud VM provisioning or retirement, we will consider Infrastructure in the following discussion.
+
+The `Lifecycle` class schema define an empty list of states, mainly relationships and methods.
+This class contains two instances that are of interest in our case : `Provisioning `and `Retirement `. The third one, `Migrate`, do not enter in our current perimeter.
+
+#### Provisioning
+Here are the states used in `Lifecycle/Provisioning` instance :
+
+*TBD : Insert snapshot*
+
+At state `RelationShip5 `it calls an instance named from the user group name within `/Infrastructure/VM/Provisioning/Profile` class, transmitting the message `get_state_machine`.
+By default, the only group that has an instance is `EvmGroup-super_administrator` with no specificities from the class schema, so in most cases it’s the `.missing` instance that will be called, identical as well to the class schema by default. In those instances the only step that is triggered on the `get_state_machine` message is the last one :
+
+*TBD : Insert snapshot*
+
+We then have the choice to intercept the default provisioning StateMachine election at two different stages, at the `Lifecycle/Provisioning` or at the `Profile/.missing` stage.
+
+#### Retirement
+Here is the state used in `Lifecycle/Retirement` default instance :
+
+*TBD : Insert snapshot*
+
+From that state we directly jump to the default retirement StateMachine. 
+
+#### Implementing custom StateMachine selection
+To stay homogeneous in our implementation we decided to place our StateMachines selection and launching entry point at the same level for both provisioning and retirement. Therefore we will implement it at the `Lifecycle/Provisioning` step. 
+From provisioning standpoint it means the default feature of selecting a state machine based on the user group will be deactivated. So far I never seen it used nor did I see use cases for it to be used. Should it happen, then the presented logic based on a tag criteria could perfectly be adapted to match a group criteria.
+
+### The CustomStateMachines class
+Logic is implemented at :
+`/AutomationBricks/Integration/CloudForms/CustomStateMachines`
+
+This class contains two instances and one method.
+The two instances inherit all their values from the class schema except the following :
+
+* **Instance `InfraStateMachine`**: Initialize basic paths and defaults for Infrastructure VM provisioning. Execute `launch_state_machine`
+
+* **Instance `CloudStateMachine`**: Initialize basic paths and defaults for Cloud VM provisioning. Execute `launch_state_machine`
+
+The method is the same for provisioning and retirement, both for Cloud or Infrastructure VMs.
+
+
+**Method `launch_state_machine`** : Will determine the state machine class to be called and will run it. This method have to be called with a message `provision `when provisioning, `retire `when retiring. If there are custom class or instance tags on the catalog item it will integrate them in the StateMachine path (translating from snake_case to CamelCase). If there are no such tag, it will use the default class or instance, or both, in place. 
+
+To avoid hard coding and improve maintenance and customization, the instance schema is somewhat complete but should not require modification except if you really wish it. Here is this schema from the `InfraStateMachine `instance.
+
+** TBD : Insert snapshot **
+
+We considered that values had to be set only when relevant to the message sent.
+Names are self explanatory but here is a short who_does_what :
+* `[provision,retirement]_category` : The tag categories to search for classes names.
+* `[prov,ret]_instance_cat` : The tag categories to search for instances names.
+* `def_prov_*` : The default MiQ values for provisioning (should not be changed). Note that `def_prov_namespace `is different between `InfraStateMachine `and `CloudStateMachine`.
+* `def_ret_*` : The default MiQ values for retirement (should not be changed) Note that `def_ret_namespace `is different between `InfraStateMachine `and `CloudStateMachine`
+* `[prov,ret]_msg` : The messages the instance accept (should not be changed)
+
+
 **\<DOC IN PROGRESS\>**
 
 [Back to Home page](https://github.com/bjgillet/CloudForms-Automation-Bricks/wiki/Home)
