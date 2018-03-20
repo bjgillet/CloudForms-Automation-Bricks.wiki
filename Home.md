@@ -5,7 +5,7 @@ This wiki contains documentation for existing bricks and will be extended as new
 
 ## Documentation content
 
-* **CustomStateMachines** : A way to dynamically select VM provisioning/retirement StateMachines. Covers both Infrastructure and Cloud VMs. Preserves the default behavior if no explicit custom setup is done on VM catalog items, so is totally transparent to standard logics.
+* **[CustomStateMachines](https://github.com/bjgillet/CloudForms-Automation-Bricks/wiki/CustomStateMachines)** : A way to dynamically select VM provisioning/retirement StateMachines. Covers both Infrastructure and Cloud VMs. Preserves the default behavior if no explicit custom setup is done on VM catalog items, so is totally transparent to standard logics.
 
 ## About this documentation :
 Each brick should contain a short introduction and 3 sections :
