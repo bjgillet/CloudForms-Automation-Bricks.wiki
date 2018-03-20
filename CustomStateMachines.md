@@ -1,4 +1,4 @@
-# \<WORK IN PROGRESS\>
+**\<DOC IN PROGRESS\>**
 
 # CustomStateMachines (V1.3)
 Within CloudForms, as a service is provisioned or retired, automate entry points  may be freely chosen from service catalog item design.
@@ -140,5 +140,8 @@ As well, you may include a log output of the current state machine you are in fr
 ```ruby
 $evm.log(:info," ===> Current VM provisioning StateMachine : #{$evm.current_namespace}/#{$evm.current_class}/#{$evm.current_instance}")
 ```
+
+## Implementation details
+**\<DOC IN PROGRESS\>**
 
 [Back to Home page](https://github.com/bjgillet/CloudForms-Automation-Bricks/wiki/Home)
