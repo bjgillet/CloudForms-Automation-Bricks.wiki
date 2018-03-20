@@ -6,13 +6,13 @@ However, as it comes to provisioning or retiring VM(s) related to this service, 
 
 This brick will cover a way to dynamically map VMs State Machines based on context criterias, both for provisioning and retirement, both for Infrastructure and Cloud VMs.
 
-CustomStateMachines have been successfully tested on the following release :
+CustomStateMachines have been currently tested on the following release :
 * CloudForms 4.2
 * CloudForms 4.5
 
-Tested features so far were :
+Initial tested features were :
 * Infrastructure VM provisioning and retirement on RHV and VMware environments.
-* Cloud VM provisioning and retirement on OSP 10.
+* Cloud VM provisioning and retirement on OpenStack (OSP 10).
 
 ## Use cases / detailed presentation
 
