@@ -18,24 +18,24 @@ Initial tested features were :
 
 There may be a lot of them : from rationalizing dev/qa/pre-prod/prod environments up to implementing dedicated Ansible Embedded workflows in VM post-provisioning or retirement State Machines (CF 4.5+).
 
-By default, domains may be overloaded. So a class/instance may mask any others of the same name within domains hierarchy.
+By default, domains may be overloaded. So a class/instance may mask and replace any others of the same name within domains hierarchy.
 
 In example, an A and a B domains may exist, and may be switched/enabled/disabled in the hierarchy so that the target state machine may be elected from the highest priority active domain.
 However, only one of them may be called at a time, and will be called independently of the VM context or it's possibly specific workflows requirements.
 If A domain is active at highest level, then, there won't be default ways calling the B state machines that A overload at that time.
-In case we need to have different ways provisioning VMs at teh same time we have no options.
+In case we need to have different ways provisioning VMs at the same time we have no options.
 
-If different VM typologies exist (i.e. different infrastructure contexts or workflows) the "only" eligible state machine at a time will have to implement all logics to check what have to be done or not. In time, that may lead to complex and hard to maintain solution.
+If different VM typologies exist (i.e. different infrastructure contexts or workflows) the only eligible state machine at a time will have to implement all logics to check what have to be done or not. In time, that may lead to complex and hard to maintain solution.
 
 This brick proposes a way to address the point by selecting VM StateMachines depending on dynamic criterias.
 
 As a VM is provisioned/retired, a contextual item will be checked that will automatically re-vectorize the intended action to a dedicated State Machine.
-Context criterias may be whatever you are aware of within Automation that match your project requirements.
-It could be a tenant, a template component value, a tag, or whatever else you can see and base your logic on.
+Context criterias may be whatever you are aware of within Automation, matching your project requirements.
+It could be a tenant, a template component value, a tag, or whatever else you can grab and base your logic on.
 
-In this implementation, we will consider tags setted on VMs catalog items pointing at names for classes and/or instances of the target state machines.
+In this implementation, we will consider tags setted on VMs catalog items pointing at names for classes and/or instances to the target state machines.
 
-So, back to our use case, if we have specific requirements or typologies for domain A and B VMs, we will simply require to tag the catalog item of those VMs accordingly so they trigger appropriate StateMachines. We won't have to care or interfere with regular domains hierarchy. As far as State Machines entry point names (of our choice) are unique they will be called for targeted VMs, within their specific context.
+So, back to our use case, if we have specific requirements or typologies for domain A and B VMs, we will simply require to tag the catalog items of those VMs accordingly so they trigger appropriate StateMachines. We won't have to care or interfere with regular domains hierarchy. As far as State Machines entry point names (of our choice) are unique they will be called for targeted VMs, within their specific context.
 
 Catalog items that are not specifically tagged will still be managed following default policy, so this will be totally transparent to them. Finally, this implementation covers both Infrastructure and Cloud VM provisioning and retirement.
 
@@ -43,30 +43,30 @@ Catalog items that are not specifically tagged will still be managed following d
 
 ### A word about naming conventions
 
-Discussions arose within the community about naming conventions for classes, instances and methods. Initial convention was that classes and instances were named in CamelCase (i.e. MyClass, MyInstance) whereas methods were named in camel_case (ie my_action).  As well Class and Methods should have the same name if possible, that is (theoretically), if a method is not used by several classes. New convention says that classes should remain CamelCase whereas instances should now be snake_case, such as methods are.
+Discussions arose within the community about naming conventions for classes, instances and methods. Initial convention was that classes and instances were named in CamelCase (i.e. MyClass, MyInstance) whereas methods were named in camel_case (ie my_action).  As well Class and Methods should have the same name if possible, that should be (theoretically), if a method is not used by several instances. New convention says that classes should remain CamelCase whereas instances should now be snake_case, such as methods are.
 
 This implementation has been initiated some time ago and implement the original convention where classes and instances are both named in CamelCase.
 As we define state machines names from tags (that do not support upper case characters) we currently translate them from snake to camel case for both.
-So, if targeting a class/instance named as **MyClass **and **MyInstance**, tags values will need to be **my_class** and **my_instance**.
+So, if targeting a class/instance named as **MyClass** and **MyInstance**, tags values will need to be **my_class** and **my_instance**.
 Evolving to the new convention is not an issue from the technical side (one code line and one condition), but from the functional side it is somewhat intrusive (existing instances renaming) and would mean that behaviour between class and instance name build would not be homogeneous.
 
 Feel free to share your mind if you have some constructive thoughts about this point.
 
 ### Targeted Integration
 
-We will suppose that we want to set-up a dedicated Infrastructure State Machines for a specific VM Catalog Item provisioning and retirement. The exact same principles would apply to Cloud VM provisioning (replacing Infrastructure paths with Cloud paths). It is transparent to the type of provisioning (template or clone). In our example we will provision from template.
+We will assume that we want to set-up a dedicated set of Infrastructure State Machines for a specific VM Catalog Item provisioning and retirement. The exact same principles would apply to Cloud VM provisioning (replacing Infrastructure paths with Cloud paths). As well, this brick is transparent to the provisioning kind (template or clone). In our example we will provision from template.
 
-The infrastructure provisioning/retirement namespace don't have to be changed.
+The infrastructure provisioning/retirement namespace have not to be changed.
 They will remain `/Infrastucture/VM/Provisioning/StateMachines/` for provisioning, and `/Infrastructure/VM/Retirement/StateMachines/` for retirement.
 
-In the following, those respective namespaces are considered default prefixes on all pathes where it applies.
+In the following, those respective namespaces are considered default prefixes on all paths where it applies.
 
 So, in those respective namespaces, default State Machines for our example are :
 
 * `VMProvision_VM/template` for provisioning (instance depends on `miq_provision.provision_type`).
 * `VMRetirement/Default` for retirement.
 
-In our case, we do not want to go through those default StateMachines, but to set up dedicated ones in  the respective namespaces as follows :
+In our case, we do not want to go through those default StateMachines, but to set up dedicated ones in the respective namespaces as follows :
 
 * `Custom2/Custom2StateMachine` for provisioning.
 * `CustomRetirement/Custom2Retire` for retirement.
@@ -75,7 +75,7 @@ We intentionally choose to have non coherent naming policy between our provision
 
 ### Step 1 : Creating your StateMachines
 
-Create your StateMachines classes and instances in one of your test domains. Don't forget populating your new classes with respective `update_provision_status `and `update_retirement_status` methods, each accepting a `status `parameter.
+Create your StateMachines classes and instances in one of your test domains. Don't forget populating your new classes with respective `update_provision_status `and `update_retirement_status` methods, each accepting a `status` parameter.
 
 Here is an example of a test datastore snapshot with that step completed.
 
@@ -83,7 +83,7 @@ Here is an example of a test datastore snapshot with that step completed.
 
 ### Step 2 : Create your tags
 
-In that example we will need two tags per state machine as we want to drive provisioning and retirement, with both specific class and instance.
+In that example we will need two tags per state machine as we want to drive provisioning and retirement, with both specific classes and instances.
 This is not an obligation as you may perfectly wish (in exemple) to use default retirement, omitting any retirement tag. As well you may use default Class values, therefore only specifying instance tags.
 
 However, for full coverage example , we will create categories and tags for the class and the instance.
@@ -91,15 +91,15 @@ However, for full coverage example , we will create categories and tags for the 
 * For target classes, tag categories are `vm_prov_class` for provisioning, `vm_ret_class `for retirement. Create them if you don't yet have them.
 * For target instances, tag categories are `vm_prov_instance `for provisioning, `vm_ret_instance `for retirement. Same notice as before.
 
-As a convention, we considered Classes and Instances to be named in **CamelCase**. (see previous naming convention).
-The tags pointing at them will have to be **snake_case **due to tags restrictions in supported character sets so a conversion will be done.
+As a convention, we considered Classes and Instances to be named in **CamelCase**. (see previous naming convention discussion).
+The tags pointing at them will have to be **snake_case* *due to tags restrictions in supported character sets so a conversion will be done.
 To point at **Custom2StateMachine**, the tag we need to create will require the value **custom2_state_machine**, and so forth.
 
 The categories/tags to create in our case are :
 
 * `vm_prov_class/custom2`
 * `vm_prov_instance/custom2_state_machine`
-* ``vm_ret_class/custom_retirement``
+* `vm_ret_class/custom_retirement`
 * `vm_ret_instance/custom2_retire`
 
 ### Step 4 : Tag your catalog item.
