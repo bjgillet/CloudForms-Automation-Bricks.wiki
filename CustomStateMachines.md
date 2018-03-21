@@ -14,6 +14,17 @@ Initial tested features were :
 * Infrastructure VM provisioning and retirement on RHV and VMware environments.
 * Cloud VM provisioning and retirement on OpenStack (OSP 10).
 
+## Targeted audience level
+
+In this documentation, we will suppose the following is known :
+
+* Creating and managing services and catalog items.
+* Creating and managing tags.
+* Creating and managing automation datastores, domains, namespaces, classes, instances and methods.
+* Understanding of what a StateMachine is and how it works.
+
+**TBD : Include documentation links on each point**
+
 ## Use cases / detailed presentation
 
 There may be a lot of them : from rationalizing dev/qa/pre-prod/prod environments up to implementing dedicated Ansible Embedded workflows in VM post-provisioning or retirement State Machines (CF 4.5+).
