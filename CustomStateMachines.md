@@ -16,14 +16,16 @@ Initial tested features were :
 
 ## Targeted audience level
 
-In this documentation, we will suppose the following is known :
+In this Brick documentation, we will assume the following is well known :
 
 * Creating and managing services and catalog items.
 * Creating and managing tags.
 * Creating and managing automation datastores, domains, namespaces, classes, instances and methods.
 * Understanding of what a StateMachine is and how it works.
 
-**TBD : Include documentation links on each point**
+We will not be able to detail them, that would be out of topic.
+
+**\<TBD : Include documentation links on each point\>**
 
 ## Use cases / detailed presentation
 
