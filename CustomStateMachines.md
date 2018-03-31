@@ -92,7 +92,7 @@ Create your StateMachines classes and instances in one of your test domains. Don
 
 Here is an example of a test datastore snapshot with that step completed.
 
-**TBD : INSERT SNAPSHOT**
+![CSM_001](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_001.png)
 
 ### Step 2 : Create your tags
 
@@ -122,7 +122,7 @@ Once you are sure you preserved default behaviors and that provisioning works co
 
 Here is an example catalog item, tagged to be re-vectorized on our 2 specific exemple state machines, modifying both class and instance names in each case :
 
-**TBD : Insert Snapshot**
+![CSM_002](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_002.png)
 
 Provision and retire a VM from this catalog item. 
 Check it goes through your custom State Machines (see thereafter for logs to check).
@@ -175,19 +175,19 @@ This class contains two instances that are of interest in our case : `Provisioni
 #### Provisioning
 Here are the states used in `Lifecycle/Provisioning` instance :
 
-**TBD : Insert snapshot**
+![CSM_003](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_003.png)
 
 At state `RelationShip5 `it calls an instance named from the user group name within `/Infrastructure/VM/Provisioning/Profile` class, transmitting the message `get_state_machine`.
 By default, the only group that has an instance is `EvmGroup-super_administrator` with no specificities from the class schema, so in most cases it’s the `.missing` instance that will be called, identical as well to the class schema by default. In those instances the only step that is triggered on the `get_state_machine` message is the last one :
 
-**TBD : Insert snapshot**
+![CSM_004bis](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_004bis.png)
 
 We then have the choice to intercept the default provisioning StateMachine election at two different stages, at the `Lifecycle/Provisioning` or at the `Profile/.missing` stage.
 
 #### Retirement
 Here is the state used in `Lifecycle/Retirement` default instance :
 
-**TBD : Insert snapshot**
+![CSM_004](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_004.png)
 
 From that state we directly jump to the default retirement StateMachine. 
 
@@ -198,6 +198,8 @@ From provisioning standpoint it means the default feature of selecting a state m
 ### The CustomStateMachines class
 Logic is implemented at :
 `/AutomationBricks/Integration/CloudForms/CustomStateMachines`
+
+![CSM_005](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_005.png)
 
 This class contains two instances and one method.
 The two instances inherit all their values from the class schema except the following :
@@ -213,7 +215,7 @@ The method is the same for provisioning and retirement, both for Cloud or Infras
 
 To avoid hard coding and improve maintenance and customization, the instance schema is somewhat complete but should not require modification except if you really wish it. Here is this schema from the `InfraStateMachine `instance.
 
-**TBD : Insert snapshot**
+![CSM_006](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_006.png)
 
 We considered that values had to be set only when relevant to the message sent.
 Names are self explanatory but here is a short who_does_what :
@@ -227,16 +229,20 @@ Names are self explanatory but here is a short who_does_what :
 Logically, we modified the previously seen `Lifecycle` instances. They now contain only one state, so to call the appropriate `CustomStateMachine` selection. All messages are default create messages from class schema.
 
 `/AutomationBricks/Infrastructure/VM/Lifecycle/Provisioning`
-**TBD : Insert snapshot**
+
+![CSM_007](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_007.png)
 
 `/AutomationBricks/Infrastructure/VM/Lifecycle/Retirement`
-**TBD : Insert snapshot**
+
+![CSM_008](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_008.png)
 
 `/AutomationBricks/Cloud/VM/Lifecycle/Provisioning`
-**TBD : Insert snapshot**
+
+![CSM_009](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_009.png)
 
 `/AutomationBricks/Cloud/VM/Lifecycle/Retirement`
-**TBD : Insert snapshot**
+
+![CSM_010](https://github.com/bjgillet/CloudForms-Automation-Bricks/blob/master/docs/CustomStateMachines/CSM_010.png)
 
 
 From now, as far as those four instances may be called for provisioning or retirement (meaning, they are not overloaded at some place) you will have dynamic custom state machines activated on all your enabled domains, whatever is their priority order.
