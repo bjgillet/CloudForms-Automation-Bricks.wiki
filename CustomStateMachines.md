@@ -13,14 +13,6 @@ Initial tested features were :
 * Infrastructure VM provisioning and retirement on RHV and VMware environments.
 * Cloud VM provisioning and retirement on OpenStack (OSP 10).
 
-This doc has the following sections :
-
-* <<TargetAudience, Target Audience>>
-* <<Use_Cases, Use Cases>>
-* <<Quick_Start, Quick Start Guide>>
-* <<Implementation, Implementation Details>>
-
-[[TargetAudience]]
 ## Targeted audience 
 
 In this Brick documentation, we will assume the following is known :
@@ -32,7 +24,6 @@ In this Brick documentation, we will assume the following is known :
 
 We will not be able to detail them, that would be out of topic.
 
-[[Use_Cases]]
 ## Use cases / detailed presentation
 
 There may be a lot of them : from rationalizing dev/qa/pre-prod/prod environments up to implementing dedicated Ansible Embedded workflows in VM post-provisioning or retirement State Machines (CF 4.5+).
@@ -58,7 +49,6 @@ So, back to our use case, if we have specific requirements or typologies for dom
 
 Catalog items that are not specifically tagged will still be managed following default policy, so this will be totally transparent to them. Finally, this implementation covers both Infrastructure and Cloud VM provisioning and retirement.
 
-[Quick_Start]
 ## Quick Start Guide
 
 ### A word about naming conventions
@@ -168,7 +158,7 @@ As well, you may include a log output of the current state machine you are in fr
 ```ruby
 $evm.log(:info," ===> Current VM provisioning StateMachine : #{$evm.current_namespace}/#{$evm.current_class}/#{$evm.current_instance}")
 ```
-[Implementation]
+
 ## Implementation details
 
 ### Default logic
